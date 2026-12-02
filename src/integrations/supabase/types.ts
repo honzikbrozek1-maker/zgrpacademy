@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -52,6 +53,7 @@ export type Database = {
           question_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -77,8 +79,9 @@ export type Database = {
           expires_at: string
           id: string
           label: string | null
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           deleted_at?: string
           deleted_by?: string | null
@@ -87,7 +90,7 @@ export type Database = {
           expires_at?: string
           id?: string
           label?: string | null
-          payload: Json
+          payload: NonNullable<Json>
         }
         Update: {
           deleted_at?: string
@@ -97,7 +100,7 @@ export type Database = {
           expires_at?: string
           id?: string
           label?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -112,6 +115,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string
           created_at?: string
@@ -142,6 +146,7 @@ export type Database = {
           issued_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           average_score: number
           group_id: string
@@ -205,6 +210,7 @@ export type Database = {
           title_sk: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -300,6 +306,7 @@ export type Database = {
           title_lt: string | null
           title_sk: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -357,6 +364,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -401,6 +409,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           color_scheme?: string
@@ -468,6 +477,7 @@ export type Database = {
           wrong_option_3_lt: string | null
           wrong_option_3_sk: string | null
         }
+        ComputedFields: never
         Insert: {
           back_text?: string | null
           back_text_lt?: string | null
@@ -571,6 +581,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: string
           created_at?: string
@@ -610,6 +621,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           color_scheme?: string
@@ -643,6 +655,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -677,17 +690,18 @@ export type Database = {
         Row: {
           completed: boolean
           completed_at: string | null
-          completed_modules: Json
+          completed_modules: NonNullable<Json>
           created_at: string
           id: string
           level_id: string
           test_score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
-          completed_modules?: Json
+          completed_modules?: NonNullable<Json>
           created_at?: string
           id?: string
           level_id: string
@@ -697,7 +711,7 @@ export type Database = {
         Update: {
           completed?: boolean
           completed_at?: string | null
-          completed_modules?: Json
+          completed_modules?: NonNullable<Json>
           created_at?: string
           id?: string
           level_id?: string
@@ -720,6 +734,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -738,7 +753,7 @@ export type Database = {
     }
     Functions: {
       accept_invite: { Args: { invite_code: string }; Returns: undefined }
-      admin_overview_stats: { Args: never; Returns: Json }
+      admin_overview_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_reset_user_progress: {
         Args: { p_user_id: string }
         Returns: undefined
@@ -759,7 +774,10 @@ export type Database = {
         Args: { p_answers: Json; p_lang?: string; p_level_id: string }
         Returns: Json
       }
-      delete_my_account: { Args: never; Returns: undefined }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_group_test: {
         Args: { p_group_id: string; p_lang?: string }
         Returns: Json
@@ -812,7 +830,7 @@ export type Database = {
       is_paid: { Args: { _user_id: string }; Returns: boolean }
       issue_diploma_if_eligible: { Args: { p_group_id: string }; Returns: Json }
       list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           user_id: string
@@ -856,8 +874,14 @@ export type Database = {
             Args: { p_cs: string; p_lang: string; p_lt: string; p_sk: string }
             Returns: string
           }
-      purge_expired_deleted_items: { Args: never; Returns: number }
-      reset_my_progress: { Args: never; Returns: undefined }
+      purge_expired_deleted_items: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      reset_my_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       restore_deleted_item: { Args: { p_id: string }; Returns: Json }
       set_completed_modules: {
         Args: { p_level_id: string; p_modules: Json }

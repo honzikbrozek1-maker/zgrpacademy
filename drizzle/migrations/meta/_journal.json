@@ -15,6 +15,13 @@
       "when": 1795501147149,
       "tag": "0001_normalize_security_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796194329966,
+      "tag": "0002_revoke_invites_of_removed_admins",
+      "breakpoints": true
     }
   ]
 }
